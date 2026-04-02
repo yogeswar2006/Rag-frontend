@@ -116,7 +116,7 @@ export default function ChatDashboard() {
 
     const res = await api.post("/ai/search/query/",{query:input,"chat_room_id":chatroom})
     console.log(res.data)
-    const formattedText = formatText(res.data);
+    const formattedText = formatText(res.data.response);
 
     setSearching(false)
 
@@ -184,7 +184,7 @@ export default function ChatDashboard() {
       })
 
       {user?.id && formdata.append("user_id",user.id)}
-       {user?.company && formdata.append("company_id",user.company)}
+       {user?.company && formdata.append("company_id",user.company.id)}
 
       console.log(formdata)
 

@@ -8,7 +8,7 @@ function AuthPage({inialMethod}){
         setMethod(inialMethod)
     },[inialMethod])
 
-    const route = method==='Login'? 'users/api/token/':'users/api/user/register/'
+    const route = method==='Login'? '/users/api/token/':'/users/api/user/register/'
 
     return (
        <div>

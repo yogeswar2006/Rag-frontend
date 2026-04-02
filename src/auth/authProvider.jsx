@@ -50,7 +50,7 @@ function AuthProvider({ children }) {
 
     const access_token = localStorage.getItem(ACCESS_TOKEN)
 
-    {access_token &&  api.get("users/api/auth/user/")
+    {access_token &&  api.get("/users/api/auth/user/")
         .then(res => {
 
             console.log("User:", res.data)

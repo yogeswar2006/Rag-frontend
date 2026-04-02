@@ -4,6 +4,7 @@ import { useNavigate } from "react-router-dom";
 import api from "../auth/axios";
 import { AuthContext } from "../auth/authProvider";
 import { Mail, Lock, ArrowRight } from "lucide-react";
+import { ACCESS_TOKEN, REFRESH_TOKEN } from "../auth/token";
 
 function AuthForm({ route, method }) {
   const navigate = useNavigate();
@@ -26,8 +27,8 @@ function AuthForm({ route, method }) {
       const res = await api.post(route, { email, password });
 
       if (method === "Login") {
-        localStorage.setItem("ACCESS_TOKEN", res.data.access);
-        localStorage.setItem("REFRESH_TOKEN", res.data.refresh);
+        localStorage.setItem(ACCESS_TOKEN, res.data.access);
+        localStorage.setItem(REFRESH_TOKEN, res.data.refresh);
         setIsAuthorized(true);
         navigate("/companyform");
       } else {
