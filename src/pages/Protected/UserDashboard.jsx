@@ -241,6 +241,9 @@ export default function ChatDashboard() {
          <div className="flex justify-start gap-3 items-end mb-4">
             <img className="w-15 rounded-full" src={rag_logo}></img>
           <h1 className="text-xl font-bold text-center mb-4 text-green-400">RAG AI</h1>
+             <button className="ml-1" onClick={() => setSidebarOpen(false)}>
+              <X />
+            </button>
          </div>
         <button
           onClick={createNewSession}
