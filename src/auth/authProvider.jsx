@@ -29,7 +29,7 @@ function AuthProvider({ children }) {
         } else if (googleAccessToken) {
           const isGoogleTokenValid =
             await ValidataGoogleToken(googleAccessToken);
-          console.log("google token is valid",googleAccessToken);
+          // console.log("google token is valid",googleAccessToken);
           if (isGoogleTokenValid) {
             setIsAuthorized(true);
           } else {
@@ -53,7 +53,7 @@ function AuthProvider({ children }) {
     {access_token &&  api.get("/users/api/auth/user/")
         .then(res => {
 
-            console.log("User:", res.data)
+            // console.log("User:", res.data)
             setUser(res.data)
             
 
@@ -107,7 +107,7 @@ function AuthProvider({ children }) {
           },
         },
       );
-      console.log("validated response", res.data);
+      // console.log("validated response", res.data);
       return res.data.valid;
     } catch (error) {
       console.log("Error at validating google token", error);

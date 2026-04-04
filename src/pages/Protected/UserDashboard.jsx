@@ -81,7 +81,7 @@ export default function ChatDashboard() {
        const FetchQuerLogs=async()=>{
           try{
                 const res= await api.get("ai/get/chatroom/history/",{params:{chat_room_id:chatroom}})
-                console.log(res.data)
+                // console.log(res.data)
                 setMessages(res.data.messages)
           }catch(error){
                 console.log("Error at fetching chatroom history")
@@ -115,7 +115,7 @@ export default function ChatDashboard() {
 
 
     const res = await api.post("/ai/search/query/",{query:input,"chat_room_id":chatroom})
-    console.log(res.data)
+    // console.log(res.data)
     const formattedText = formatText(res.data.response);
 
     setSearching(false)
@@ -138,7 +138,7 @@ export default function ChatDashboard() {
   const handleChatRoom=async()=>{
       setSessionForm(false)
       const res = await api.post("/ai/chatroom/create/fetch/",{title:title})
-      console.log(res.data)
+      // console.log(res.data)
       const data = res.data
       setSessions((prev)=>([...prev,data]))
       setTitle('')
@@ -148,7 +148,7 @@ export default function ChatDashboard() {
   const handleGenerateLink = async() => {
         try{
             const res = await api.get("/invitations/generate/invite/")
-            console.log(res.data)
+            // console.log(res.data)
             setInviteToken(res.data.invite_link)
             setCopyLink(true)
             
@@ -186,7 +186,7 @@ export default function ChatDashboard() {
       {user?.id && formdata.append("user_id",user.id)}
        {user?.company && formdata.append("company_id",user.company.id)}
 
-      console.log(formdata)
+      // console.log(formdata)
 
       setStatus("📄 Uploading documents...");
     await delay(1500);
@@ -204,9 +204,9 @@ export default function ChatDashboard() {
 
       try{
            const res = await api.post("/documents/upload/document/",formdata)
-           console.log(res.data)
+          //  console.log(res.data)
            console.log("successfully uploaded docs")
-           setStatus("✅ Completed!");
+           setStatus("🟢 Completed!");
            await delay(1000);
       }catch(error) {
           console.log("error",error)
@@ -234,9 +234,9 @@ export default function ChatDashboard() {
       
       {/* Sidebar */}
       <div
-        className={`bg-slate-900 p-4 flex flex-col transition-all duration-300 ${
+        className={`bg-slate-900 fixed inset-y-0 left-0 z-50 p-4 flex flex-col transition-all duration-300 ${
           sidebarOpen ? "w-64" : "w-0 overflow-hidden"
-        } md:w-64`}
+        } md:w-64 md:static`}
       >
          <div className="flex justify-start gap-3 items-end mb-4">
             <img className="w-15 rounded-full" src={rag_logo}></img>
@@ -490,7 +490,7 @@ export default function ChatDashboard() {
           {user?.role=='admin' &&   <label className="flex items-center gap-2 bg-slate-950 hover:bg-slate-900 p-3 rounded-lg cursor-pointer">
               <Upload /> Upload Documents
               <input type="file" multiple className="hidden" onChange={handleFileChange} />
-              <button  className="bg-slate-900 p-2 rounded" onClick={handleUpload}>Upload</button>
+              <button  className="bg-slate-700 hover:text-slate-950  text-white hover:bg-green-600 p-2  rounded" onClick={handleUpload}>Upload</button>
             </label>}
 
             {/* Logout */}

@@ -22,7 +22,7 @@ useEffect(() => {
 
     if (accessToken) {
 
-        console.log("JWT received:", accessToken)
+        // console.log("JWT received:", accessToken)
 
         // store JWT
         localStorage.setItem(ACCESS_TOKEN, accessToken)

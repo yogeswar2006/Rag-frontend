@@ -36,14 +36,14 @@ export default function CompanyForms() {
 
   const handleAdminSubmit =async (e) => {
     e.preventDefault();
-    console.log("Admin Data:", adminData);
+    // console.log("Admin Data:", adminData);
 
      const generatedSlug =
     adminData.companyName.toLowerCase().replace(/\s+/g, "-") + "-company";
 
 
     const res = await api.post('/company/companies/',{"name":adminData.companyName,"plan_type":adminData.plan,"slug":generatedSlug})
-  console.log(res.data)
+  // console.log(res.data)
    const id =res.data.id 
 
      try {
@@ -51,7 +51,7 @@ export default function CompanyForms() {
     `/users/api/auth/user/${user.id}/`,
     { "company": id, "role": "admin" }
   );
-  console.log(response.data);
+  // console.log(response.data);
 } catch (err) {
   console.log(err.response.data); 
 }
@@ -61,11 +61,11 @@ export default function CompanyForms() {
 
   const handleEmployeeSubmit = async(e) => {
     e.preventDefault();
-    console.log("Employee Data:", employeeData);
+    // console.log("Employee Data:", employeeData);
 
     try{
           const res = await api.post(`/invitations/company/register/${employeeData.inviteLink}/`)
-          console.log(res.data)
+          // console.log(res.data)
           alert(res.data)
           navigate('/mainpage')
     }catch(error){
