@@ -28,7 +28,7 @@ import {
 
 export default function ChatDashboard() {
   const bottomRef = useRef(null);
-  const [sidebarOpen, setSidebarOpen] = useState(true);
+  const [sidebarOpen, setSidebarOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const {logout,user}=useContext(AuthContext)
    const [files, setFiles] = useState([]);
@@ -234,14 +234,14 @@ export default function ChatDashboard() {
       
       {/* Sidebar */}
       <div
-        className={`bg-slate-900 fixed inset-y-0 left-0 z-50 p-4 flex flex-col transition-all duration-300 ${
-          sidebarOpen ? "w-64" : "w-0 overflow-hidden"
-        } md:w-64 md:static`}
+        className={`bg-slate-900 fixed inset-y-0 left-0 z-50 p-4 w-64 flex flex-col transition-transform duration-300
+       ${sidebarOpen ? "translate-x-0" : "-translate-x-full"}
+         md:translate-x-0 md:static`}
       >
          <div className="flex justify-start gap-3 items-end mb-4">
             <img className="w-15 rounded-full" src={rag_logo}></img>
           <h1 className="text-xl font-bold text-center mb-4 text-green-400">RAG AI</h1>
-             <button className="ml-1" onClick={() => setSidebarOpen(false)}>
+             <button className="ml-3" onClick={() => setSidebarOpen(false)}>
               <X />
             </button>
          </div>
